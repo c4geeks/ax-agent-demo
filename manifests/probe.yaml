@@ -1,0 +1,15 @@
+apiVersion: ax.io/v1alpha1
+kind: Task
+metadata:
+  name: probe
+  atespace: default
+spec:
+  workspace:
+    name: slugify
+  gateway:
+    name: gemini
+  env:
+    - name: GEMINI_API_KEY
+      value: placeholder
+  debug: true
+  commands: ["sleep", "infinity"]
