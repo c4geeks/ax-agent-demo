@@ -1,0 +1,22 @@
+apiVersion: ax.io/v1alpha1
+kind: Workspace
+metadata:
+  name: slugify
+  atespace: default
+spec:
+  profile:
+    image: "ghcr.io/agentexecutor/agy-cli@sha256:17abf19c99b012a2e991338b574115f5d7624909117bac6636f72144adfe0928"
+    resources:
+      limits:
+        cpu: "2"
+        memory: "4Gi"
+  setup:
+    gateway:
+      name: github-clone
+    git:
+      - repo: https://github.com/c4geeks/ax-agent-demo.git
+        ref: main
+        dir: .
+        depth: 1
+    commands:
+      - "git tag start"
